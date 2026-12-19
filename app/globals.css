@@ -1,73 +1,280 @@
 @import "tailwindcss";
 
-/* DESIGN.md 색 토큰 */
+/* 디자인 색 (디자인 HTML · GUIDE.md) */
 @theme {
-  --color-primary: #ff385c;
-  --color-primary-active: #e00b41;
-  --color-ink: #222222;
-  --color-body: #3f3f3f;
-  --color-muted: #6a6a6a;
-  --color-hairline: #dddddd;
-  --color-canvas: #ffffff;
-  --color-surface-soft: #f7f7f7;
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 32px;
-  --font-sans: -apple-system, system-ui, "Apple SD Gothic Neo", "Malgun Gothic",
-    Roboto, "Helvetica Neue", sans-serif;
+  --color-cta: #db2b39;
+  --color-accent: #ff7479;
+  --color-solo: #34c759;
+  --color-me: #0a84ff;
+  --color-bg: #121214;
+  --color-map: #1e1e22;
+  --color-sheet: #1c1c1e;
+  --color-sub: #b4b4ba;
+  --color-line: rgba(255, 255, 255, 0.1);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", Pretendard,
+    "Noto Sans KR", "Malgun Gothic", sans-serif;
 }
 
+html,
 body {
-  background: var(--color-canvas);
-  color: var(--color-ink);
+  background: var(--color-bg);
+  color: #fff;
+  color-scheme: dark;
 }
 
-/* 지도 핀과 라벨 */
-.radar-pin {
-  font-size: 28px;
-  line-height: 32px;
+/* 유리 느낌 (디자인 .gl) */
+.glass {
+  background: rgba(58, 58, 62, 0.82);
+  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* 지도 */
+.leaflet-container {
+  background: #1e1e22;
+  font-family: inherit;
+}
+.leaflet-control-attribution {
+  background: rgba(18, 18, 20, 0.6) !important;
+  color: #8e8e93 !important;
+  font-size: 9px !important;
+}
+.leaflet-control-attribution a {
+  color: #b4b4ba !important;
+}
+.dark-tiles {
+  filter: invert(1) hue-rotate(180deg) brightness(0.62) contrast(0.95) saturate(0.35);
+}
+.tree-only {
+  display: block;
+  font-size: 34px;
+  line-height: 40px;
   text-align: center;
+  cursor: pointer;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+.cph .ph.heart {
+  font-size: 26px;
+  font-weight: 700;
+}
+.pin-wrap {
   background: none;
   border: none;
 }
-.safe-pin {
-  display: flex !important;
+
+/* 핀 (디자인 .cpn/.cph/.bb/.nm2) */
+.cpn {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  width: 26px !important;
-  height: 26px !important;
-  border-radius: 9999px;
-  background: #22a06b;
-  border: 3px solid #fff;
-  color: #fff;
-  font-weight: 700;
-  font-size: 13px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: opacity 0.3s;
 }
-.leaflet-tooltip.radar-tip {
-  padding: 3px 8px;
-  border-radius: 10px;
+.cpn {
+  transform: scale(var(--pin-scale, 1));
+  transform-origin: 50% 60%;
+}
+.cpn.dim {
+  opacity: 0.22;
+}
+.cpn .bb {
+  margin-bottom: 5px;
+  min-width: 50px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 13px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 26px;
   text-align: center;
-  line-height: 1.3;
-  font-size: 11px;
-  font-weight: 600;
-  color: #222;
-  border: none;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(6px);
 }
-.leaflet-tooltip.safe-tip {
-  background: #e9f7ef;
-  color: #126b45;
+.cph {
+  position: relative;
+  display: flex;
+  width: 56px;
+  height: 56px;
+  box-sizing: border-box;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  background: #3a3a3c;
+}
+.cph .ph {
+  margin: auto;
+  font-size: 24px;
+  line-height: 1;
+}
+.cph .tree {
+  position: absolute;
+  right: -10px;
+  bottom: -6px;
+  font-size: 22px;
+  font-style: normal;
+}
+.cph.on::after {
+  content: "";
+  position: absolute;
+  inset: -11px;
+  border: 8px solid var(--c);
+  border-radius: 50%;
+  opacity: 0.35;
+  animation: pulse 0.9s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes pulse {
+  from {
+    opacity: 0.12;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+.nm2 {
+  margin-top: 6px;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 0 3px #1e1e22, 0 0 3px #1e1e22, 0 0 3px #1e1e22;
+}
+.nm2.g {
+  color: #4cd97b;
 }
 
-/* 레이더 스캔 화면 */
-@keyframes radar-sweep {
+/* 내 위치 (디자인 .md0/.ml) */
+.me {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+.md0 {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #0a84ff;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+.md0::before {
+  content: "";
+  position: absolute;
+  inset: -25px;
+  border-radius: 50%;
+  background: #0a84ff;
+  opacity: 0.2;
+  animation: mp 1.8s ease-out infinite;
+}
+@keyframes mp {
+  from {
+    transform: scale(0.35);
+    opacity: 0.45;
+  }
+  to {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+.ml {
+  position: absolute;
+  left: 11px;
+  bottom: 28px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 8px 14px;
+  border-radius: 18px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* 레이더 스캔 (디자인 2번 화면) */
+@keyframes sw {
   to {
     transform: rotate(360deg);
   }
 }
 .radar-sweep {
-  background: conic-gradient(from 0deg, rgba(255, 56, 92, 0.55), rgba(255, 56, 92, 0) 70deg);
-  animation: radar-sweep 1.2s linear infinite;
+  background: conic-gradient(from 0deg, rgba(255, 77, 85, 0.6), rgba(255, 77, 85, 0) 80deg);
+  animation: sw 2.4s linear infinite;
+}
+@keyframes rp {
+  from {
+    transform: scale(0.18);
+    opacity: 0.35;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+.radar-ripple {
+  animation: rp 2.4s ease-out infinite backwards;
+}
+@keyframes ht {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  7% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+  16% {
+    transform: scale(1);
+  }
+  70% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+.radar-heart {
+  display: block;
+  animation: ht 2.4s ease-out infinite backwards;
+}
+@keyframes dt {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+.dt {
+  font-style: normal;
+  animation: dt 1.2s infinite;
+}
+.dt:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.dt:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* 시트 올라오기 */
+@keyframes sheet-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+.sheet-in {
+  animation: sheet-up 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

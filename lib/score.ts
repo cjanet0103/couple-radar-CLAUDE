@@ -13,11 +13,12 @@ export const LEVEL_INFO: Record<
   RadarLevel,
   { emoji: string; label: string; color: string }
 > = {
-  green: { emoji: "🟢", label: "한산해요", color: "#22a06b" },
-  yellow: { emoji: "🟡", label: "보통", color: "#f5b800" },
-  orange: { emoji: "🟠", label: "데이트 활동 활발", color: "#ff8a00" },
-  red: { emoji: "🔴", label: "데이트 핫스팟", color: "#ff385c" },
-  gray: { emoji: "⚪", label: "데이터 부족", color: "#c1c1c1" },
+  // 색은 디자인 가이드(GUIDE.md). 한산은 회색 계열: 초록은 솔로 추천과 겹치기 때문
+  green: { emoji: "⚪", label: "한산해요", color: "#8E8E93" },
+  yellow: { emoji: "🟡", label: "보통", color: "#FFCF33" },
+  orange: { emoji: "🟠", label: "데이트 활동 활발", color: "#FF8B3D" },
+  red: { emoji: "🔴", label: "데이트 핫스팟", color: "#FF4D55" },
+  gray: { emoji: "❔", label: "데이터 부족", color: "#5A5A5F" },
 };
 
 /** B가 없을 때 쓰는 기본값 (보통) */

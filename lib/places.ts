@@ -50,6 +50,18 @@ export function mapAppLink(place: Place): string {
 }
 
 /**
+ * 카카오맵 길찾기 링크 (PRD W5: 길찾기는 지도 앱으로)
+ * 내 위치를 알면 내 위치 → 장소 도보 길찾기, 모르면 장소를 도착지로만 연다.
+ * 위치는 링크에만 담기고 서버에 보내거나 저장하지 않는다.
+ */
+export function routeLink(place: Place, from: { lat: number; lng: number } | null): string {
+  const to = `${encodeURIComponent(place.name)},${place.lat},${place.lng}`;
+  if (!from) return `https://map.kakao.com/link/to/${to}`;
+  const start = `${encodeURIComponent("내 위치")},${from.lat.toFixed(6)},${from.lng.toFixed(6)}`;
+  return `https://map.kakao.com/link/by/walk/${start}/${to}`;
+}
+
+/**
  * 선택한 스팟 근처의 한산한 장소 최대 3곳 (PRD 4-4)
  * 1. 선택 스팟 150m 안 제외  2. 150~400m만 후보  3. 다른 🔴·🟠 스팟 150m 안 제외
  * 4. 가까운 순, 가능하면 종류를 섞는다  7. 밥집은 혼자 가능 확인된 곳만

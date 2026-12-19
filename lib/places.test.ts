@@ -71,3 +71,22 @@ describe("스팟 근처 3곳 (PRD 4-4)", () => {
     expect(mapAppLink(p("카페A", 0.002, "카페"))).toContain("map.kakao.com/link/map/");
   });
 });
+
+import { routeLink } from "./places";
+
+describe("카카오맵 길찾기 링크", () => {
+  const target: Place = {
+    id: "x", name: "예시 카페", category: "카페", lat: 37.56, lng: 126.98,
+    soloOk: "확인됨", oneLine: "한 줄", link: "", isSample: true,
+  };
+  it("내 위치가 있으면 도보 길찾기", () => {
+    expect(routeLink(target, { lat: 37.5, lng: 127 })).toBe(
+      "https://map.kakao.com/link/by/walk/%EB%82%B4%20%EC%9C%84%EC%B9%98,37.500000,127.000000/%EC%98%88%EC%8B%9C%20%EC%B9%B4%ED%8E%98,37.56,126.98",
+    );
+  });
+  it("내 위치가 없으면 도착지만", () => {
+    expect(routeLink(target, null)).toBe(
+      "https://map.kakao.com/link/to/%EC%98%88%EC%8B%9C%20%EC%B9%B4%ED%8E%98,37.56,126.98",
+    );
+  });
+});
