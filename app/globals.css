@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* DESIGN.md 색 토큰 */
+@theme {
+  --color-primary: #ff385c;
+  --color-primary-active: #e00b41;
+  --color-ink: #222222;
+  --color-body: #3f3f3f;
+  --color-muted: #6a6a6a;
+  --color-hairline: #dddddd;
+  --color-canvas: #ffffff;
+  --color-surface-soft: #f7f7f7;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --font-sans: -apple-system, system-ui, "Apple SD Gothic Neo", "Malgun Gothic",
+    Roboto, "Helvetica Neue", sans-serif;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
