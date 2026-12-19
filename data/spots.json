@@ -1,0 +1,62 @@
+[
+  {
+    "id": "shinsegae-main",
+    "name": "신세계 본점 앞",
+    "area": "명동 관광특구",
+    "lat": 37.5606,
+    "lng": 126.981,
+    "aScore": 100,
+    "blogPostCount": 840,
+    "evidence": [
+      "블로그 크리스마스 글 중 40%가 데이트 관련 (3개 연도 반복)",
+      "근처에 커플 포토존, 2인 세트 메뉴 확인됨",
+      "인스타 최근 반응 많음"
+    ],
+    "evidenceLinks": [],
+    "isSample": true
+  },
+  {
+    "id": "lotte-main",
+    "name": "롯데백화점 본점 앞",
+    "area": "명동 관광특구",
+    "lat": 37.5649,
+    "lng": 126.9817,
+    "aScore": 72,
+    "blogPostCount": 510,
+    "evidence": [
+      "블로그 크리스마스 글 중 30%가 데이트 관련 (3개 연도 반복)",
+      "근처에 커플 포토존 확인됨",
+      "인스타 최근 반응 보통"
+    ],
+    "evidenceLinks": [],
+    "isSample": true
+  },
+  {
+    "id": "myeongdong-street",
+    "name": "명동 쇼핑거리",
+    "area": "명동 관광특구",
+    "lat": 37.5635,
+    "lng": 126.9852,
+    "aScore": 38,
+    "blogPostCount": 320,
+    "evidence": [
+      "블로그 크리스마스 글 중 12%가 데이트 관련 (2개 연도 반복)",
+      "\"데이트 코스\" 문구가 있는 글 많음",
+      "인스타 최근 반응 보통"
+    ],
+    "evidenceLinks": [],
+    "isSample": true
+  },
+  {
+    "id": "myeongdong-cathedral",
+    "name": "명동성당 앞",
+    "area": "명동 관광특구",
+    "lat": 37.5633,
+    "lng": 126.9871,
+    "aScore": null,
+    "blogPostCount": 12,
+    "evidence": ["블로그 크리스마스 글이 아직 적음"],
+    "evidenceLinks": [],
+    "isSample": true
+  }
+]

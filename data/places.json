@@ -1,0 +1,14 @@
+[
+  { "id": "p01", "name": "예시 국숫집", "category": "밥집", "lat": 37.5585, "lng": 126.979, "soloOk": "확인됨", "oneLine": "바 좌석이 있어 혼자 먹기 편해요", "link": "https://map.kakao.com/link/search/명동", "isSample": true },
+  { "id": "p02", "name": "예시 1인 라멘", "category": "밥집", "lat": 37.5592, "lng": 126.9838, "soloOk": "확인됨", "oneLine": "1인 칸막이 좌석이 있어요", "link": "https://map.kakao.com/link/search/명동", "isSample": true },
+  { "id": "p03", "name": "예시 덮밥집", "category": "밥집", "lat": 37.5663, "lng": 126.9795, "soloOk": "확인 필요", "oneLine": "점심 1인 메뉴가 있는 곳", "link": "https://map.kakao.com/link/search/명동", "isSample": true },
+  { "id": "p04", "name": "예시 김밥집", "category": "밥집", "lat": 37.5655, "lng": 126.9878, "soloOk": "확인됨", "oneLine": "빨리 먹고 나오기 좋아요", "link": "https://map.kakao.com/link/search/명동", "isSample": true },
+  { "id": "p05", "name": "예시 백반집", "category": "밥집", "lat": 37.5612, "lng": 126.9866, "soloOk": "확인됨", "oneLine": "혼밥 손님이 많은 편이에요", "link": "https://map.kakao.com/link/search/명동", "isSample": true },
+  { "id": "p06", "name": "예시 골목 카페", "category": "카페", "lat": 37.5598, "lng": 126.9772, "soloOk": "확인됨", "oneLine": "창가 1인석이 있어요", "link": "https://map.kakao.com/link/search/명동", "isSample": true },
+  { "id": "p07", "name": "예시 북카페", "category": "카페", "lat": 37.5672, "lng": 126.9834, "soloOk": "확인됨", "oneLine": "책 읽는 손님이 많아 조용해요", "link": "https://map.kakao.com/link/search/명동", "isSample": true },
+  { "id": "p08", "name": "예시 스탠딩 커피", "category": "카페", "lat": 37.5617, "lng": 126.9832, "soloOk": "확인 필요", "oneLine": "테이크아웃 위주라 머무는 사람이 적어요", "link": "https://map.kakao.com/link/search/명동", "isSample": true },
+  { "id": "p09", "name": "예시 루프탑 카페", "category": "카페", "lat": 37.5651, "lng": 126.9899, "soloOk": "확인 필요", "oneLine": "남산 쪽이 보이는 자리", "link": "https://map.kakao.com/link/search/명동", "isSample": true },
+  { "id": "p10", "name": "예시 근처 카페", "category": "카페", "lat": 37.5611, "lng": 126.9815, "soloOk": "확인됨", "oneLine": "스팟 바로 옆이라 추천에서 빠져야 하는 예시", "link": "https://map.kakao.com/link/search/명동", "isSample": true },
+  { "id": "p11", "name": "예시 서점", "category": "구경", "lat": 37.5668, "lng": 126.9807, "soloOk": "확인됨", "oneLine": "혼자 구경하기 좋은 큰 서점", "link": "https://map.kakao.com/link/search/명동", "isSample": true },
+  { "id": "p12", "name": "예시 전시관", "category": "구경", "lat": 37.5603, "lng": 126.9885, "soloOk": "확인 필요", "oneLine": "조용히 둘러보기 좋은 작은 전시", "link": "https://map.kakao.com/link/search/명동", "isSample": true }
+]
