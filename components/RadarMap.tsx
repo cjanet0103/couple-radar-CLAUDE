@@ -15,13 +15,19 @@ type Props = {
   myLocation: LatLng | null;
   scored: ScoredSpot[];
   places: Place[];
+  selectedId: string | null;
+  onSelect: (spotId: string) => void;
 };
 
 const pinIcon = (html: string, className: string) =>
   L.divIcon({ html, className, iconSize: [32, 32], iconAnchor: [16, 30] });
 
 /** 지도 (지도 그림은 OpenStreetMap, 키 불필요). 지도 종류를 바꾸려면 이 파일만 고친다. */
-export default function RadarMap({ phase, myLocation, scored, places }: Props) {
+export default function RadarMap({ phase, myLocation, scored, places, selectedId, onSelect }: Props) {
+  const onSelectRef = useRef(onSelect);
+  useEffect(() => {
+    onSelectRef.current = onSelect;
+  }, [onSelect]);
   const boxRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const meRef = useRef<L.Marker | null>(null);
@@ -73,14 +79,25 @@ export default function RadarMap({ phase, myLocation, scored, places }: Props) {
         result.score === null
           ? `${spot.name}<br/>${info.emoji} 데이터 부족`
           : `${spot.name}<br/>${info.emoji} 커플 출몰 ${result.score} <small>추정</small>`;
+      const selected = spot.id === selectedId;
+      if (selectedId && !selected) {
+        // 다른 스팟을 고른 동안에는 작게 표시
+        L.circleMarker([spot.lat, spot.lng], {
+          radius: 9, color: "#ffffff", weight: 2, fillColor: info.color, fillOpacity: 0.6,
+        })
+          .on("click", () => onSelectRef.current(spot.id))
+          .addTo(layer);
+        continue;
+      }
       L.circleMarker([spot.lat, spot.lng], {
-        radius: 16,
-        color: "#ffffff",
+        radius: selected ? 20 : 16,
+        color: selected ? "#222222" : "#ffffff",
         weight: 3,
         fillColor: info.color,
         fillOpacity: 0.95,
       })
         .bindTooltip(text, { permanent: true, direction: "top", offset: [0, -14], className: "radar-tip" })
+        .on("click", () => onSelectRef.current(spot.id))
         .addTo(layer);
     }
     for (const p of places) {
@@ -93,13 +110,14 @@ export default function RadarMap({ phase, myLocation, scored, places }: Props) {
         })
         .addTo(layer);
     }
+    const focus = selectedId ? scored.filter((s) => s.spot.id === selectedId) : scored;
     const points: L.LatLngTuple[] = [
-      ...scored.map(({ spot }) => [spot.lat, spot.lng] as L.LatLngTuple),
+      ...focus.map(({ spot }) => [spot.lat, spot.lng] as L.LatLngTuple),
       ...places.map((p) => [p.lat, p.lng] as L.LatLngTuple),
     ];
     if (points.length > 0) map.flyToBounds(L.latLngBounds(points), { padding: [40, 40], duration: 0.8 });
     else map.flyTo([MYEONGDONG.lat, MYEONGDONG.lng], 16, { duration: 0.8 });
-  }, [phase, scored, places]);
+  }, [phase, scored, places, selectedId]);
 
   return <div ref={boxRef} className="h-full w-full" aria-label="커플 레이더 지도" />;
 }

@@ -3,11 +3,12 @@
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import { distanceMeters, MYEONGDONG, NEAR_MYEONGDONG_METERS } from "@/lib/geo";
-import { getRecommendedPlaces } from "@/lib/places";
+import { getOverviewPlaces, getPlacesNearSpot } from "@/lib/places";
 import { calcScore, congestionToB, getSpotA, LEVEL_INFO, type RadarLevel } from "@/lib/score";
 import { groupForecastByDate, pickCongestionLevel, type TimeSelection } from "@/lib/time";
 import type { Congestion, Place, Spot } from "@/lib/types";
 import type { LatLng, ScoredSpot } from "./RadarMap";
+import SpotCard from "./SpotCard";
 
 // 지도는 브라우저에서만 그린다
 const RadarMap = dynamic(() => import("./RadarMap"), {
@@ -34,6 +35,7 @@ export default function RadarView({
   const [myLocation, setMyLocation] = useState<LatLng | null>(null);
   const [locStatus, setLocStatus] = useState<LocStatus>("finding");
   const [selection, setSelection] = useState<TimeSelection>({ kind: "now" });
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const dateGroups = useMemo(() => groupForecastByDate(congestion), [congestion]);
   const [activeDate, setActiveDate] = useState(dateGroups[0]?.date ?? "");
 
@@ -66,7 +68,18 @@ export default function RadarView({
     () => spots.map((spot) => ({ spot, result: calcScore(getSpotA(spot), b) })),
     [spots, b],
   );
-  const safePlaces = useMemo(() => getRecommendedPlaces(places, scored), [places, scored]);
+  const overviewPlaces = useMemo(() => getOverviewPlaces(places, scored), [places, scored]);
+  const selected = scored.find((s) => s.spot.id === selectedId) ?? null;
+  const nearPlaces = useMemo(
+    () => (selectedId ? getPlacesNearSpot(selectedId, places, scored) : []),
+    [selectedId, places, scored],
+  );
+  const mapPlaces = selected ? nearPlaces.map((n) => n.place) : overviewPlaces;
+  const safePlaces = overviewPlaces;
+  const timeLabel =
+    selection.kind === "now"
+      ? "지금"
+      : `${Number(selection.time.slice(5, 7))}/${Number(selection.time.slice(8, 10))} ${Number(selection.time.slice(11, 13))}시`;
 
   const top = scored
     .filter((s) => s.result.score !== null)
@@ -137,7 +150,14 @@ export default function RadarView({
           phase === "result" ? "h-[52vh] min-h-[320px]" : "h-[62vh] min-h-[380px]"
         }`}
       >
-        <RadarMap phase={phase} myLocation={myLocation} scored={scored} places={safePlaces} />
+        <RadarMap
+          phase={phase}
+          myLocation={myLocation}
+          scored={scored}
+          places={mapPlaces}
+          selectedId={selectedId}
+          onSelect={setSelectedId}
+        />
 
         {/* 레이더 스캔 화면 */}
         {phase === "scanning" && (
@@ -192,11 +212,16 @@ export default function RadarView({
           {/* 지금 가지마 TOP */}
           <section className="flex flex-col gap-2 px-4 pb-4">
             <h2 className="text-base font-semibold">지금 가지마 TOP</h2>
+            <p className="-mt-1 text-xs text-muted">지도의 스팟이나 아래 목록을 누르면 근처 한산한 곳을 알려드려요.</p>
             <ol className="flex flex-col gap-2">
               {top.map(({ spot, result }, i) => {
                 const info = LEVEL_INFO[result.level];
                 return (
-                  <li key={spot.id} className="flex items-center justify-between rounded-md border border-hairline px-4 py-3">
+                  <li
+                    key={spot.id}
+                    onClick={() => setSelectedId(spot.id)}
+                    className="flex cursor-pointer items-center justify-between rounded-md border border-hairline px-4 py-3"
+                  >
                     <span className="flex flex-col text-sm">
                       <span className="font-semibold">{i + 1}. {spot.name}</span>
                       <span className="text-xs text-muted">{info.emoji} {info.label}</span>
@@ -233,6 +258,18 @@ export default function RadarView({
             </p>
           </section>
         </>
+      )}
+      {phase === "result" && selected && (
+        <SpotCard
+          spot={selected.spot}
+          result={selected.result}
+          congestionLevel={level}
+          congestionTime={timeLabel}
+          updatedAt={congestion.updatedAt}
+          isSample={isSample}
+          nearPlaces={nearPlaces}
+          onClose={() => setSelectedId(null)}
+        />
       )}
     </main>
   );

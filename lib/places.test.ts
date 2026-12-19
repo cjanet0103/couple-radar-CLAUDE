@@ -30,3 +30,44 @@ describe("네가 갈 곳 규칙 (PRD 4-4)", () => {
   it("혼자 가능 확인된 밥집은 후보", () =>
     expect(isRecommendable(place(0.0025, { category: "밥집", soloOk: "확인됨" }), scored)).toBe(true));
 });
+
+import { getPlacesNearSpot, mapAppLink } from "./places";
+
+describe("스팟 근처 3곳 (PRD 4-4)", () => {
+  const p = (id: string, dLat: number, category: Place["category"], soloOk: Place["soloOk"] = "확인됨"): Place => ({
+    ...place(dLat, { category, soloOk }),
+    id,
+    name: id,
+  });
+  const list = [
+    p("too-close", 0.001, "카페"),
+    p("cafe-200", 0.0018, "카페"),
+    p("cafe-250", 0.00225, "카페"),
+    p("cafe-280", 0.0025, "카페"),
+    p("food-300", 0.0027, "밥집"),
+    p("food-unknown", 0.002, "밥집", "확인 필요"),
+    p("see-350", 0.0031, "구경"),
+    p("far", 0.005, "구경"),
+  ];
+
+  it("최대 3곳, 종류를 섞고 가까운 순", () => {
+    const ids = getPlacesNearSpot("s", list, scored).map((n) => n.place.id);
+    expect(ids).toEqual(["cafe-200", "food-300", "see-350"]);
+  });
+  it("거리를 m로 알려준다", () => {
+    const [first] = getPlacesNearSpot("s", list, scored);
+    expect(Math.round(first.distance)).toBe(200);
+  });
+  it("다른 🔴 스팟 150m 안 장소는 제외", () => {
+    const other: Spot = { ...spot, id: "hot", lat: spot.lat + 0.0018 };
+    const two = [...scored, { spot: other, result: calcScore(100, 70) }];
+    const ids = getPlacesNearSpot("s", list, two).map((n) => n.place.id);
+    expect(ids).not.toContain("cafe-200");
+  });
+  it("후보가 없으면 빈 목록", () => {
+    expect(getPlacesNearSpot("s", [p("far", 0.005, "카페")], scored)).toEqual([]);
+  });
+  it("지도 앱 링크", () => {
+    expect(mapAppLink(p("카페A", 0.002, "카페"))).toContain("map.kakao.com/link/map/");
+  });
+});
